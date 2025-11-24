@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark theme - Main colors */
+    --background: 220 18% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 18% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 18% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Cyan/Blue accent for professional mechanical workshop */
+    --primary: 190 100% 50%;
+    --primary-foreground: 220 18% 8%;
+
+    --secondary: 220 18% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 18% 15%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 190 100% 45%;
+    --accent-foreground: 220 18% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 18% 20%;
+    --input: 220 18% 15%;
+    --ring: 190 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradient colors */
+    --gradient-primary: linear-gradient(135deg, hsl(190 100% 50%), hsl(200 100% 45%));
+    --gradient-card: linear-gradient(145deg, hsl(220 18% 12%), hsl(220 18% 9%));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 20px hsl(190 100% 50% / 0.3);
+    --shadow-card: 0 4px 20px hsl(220 18% 5% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+
+  .glow-effect {
+    @apply shadow-[0_0_20px_hsl(var(--primary)/0.3)];
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+}
